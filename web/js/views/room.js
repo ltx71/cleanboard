@@ -7,6 +7,7 @@ import {
   copyText, initials, avatarStyle,
 } from '../core.js';
 import { roomLayout, pageHead } from '../layout.js';
+import { spaceOf, spaceChips } from '../space.js';
 
 async function fetchRoom(id) {
   const data = await api(`/rooms/${id}`);
@@ -96,6 +97,7 @@ function heatmap(days) {
 export async function renderOverview(roomId) {
   const { room, members, isAdmin, labels } = await fetchRoom(roomId);
   const stats = await api(`/rooms/${roomId}/stats`);
+  const space = spaceOf(room);
   const pending = stats.counts.pending;
 
   const hero = h('section', { class: 'glass room-hero glass--spot rise' },
@@ -109,7 +111,7 @@ export async function renderOverview(roomId) {
         h('h1', { class: 'room-hero__title', text: room.name }),
         h('div', { class: 'room-hero__meta' },
           h('span', { class: 'badge' }, icon('grid', 'icon icon--sm'), room.college),
-          h('span', { class: 'badge' }, icon('home', 'icon icon--sm'), `${room.roomNo} 寝室`),
+          h('span', { class: 'badge' }, icon(space.icon, 'icon icon--sm'), `${space.unit} ${room.roomNo}`),
           h('span', { class: 'badge' }, icon('users', 'icon icon--sm'), `${room.memberCount} 位成员`),
           h('span', { class: 'badge badge--violet' }, isAdmin ? labels.admin : labels.member),
         ),
@@ -443,6 +445,9 @@ export async function renderSettings(roomId) {
   const adminLabel = h('input', { class: 'input', value: labels.admin, maxlength: 8 });
   const memberLabel = h('input', { class: 'input', value: labels.member, maxlength: 8 });
 
+  let spaceType = room.spaceType || 'dorm';
+  const spaceRow = spaceChips(spaceType, (key) => { spaceType = key; });
+
   const preview = h('div', { class: 'row', style: { gap: '8px', marginTop: '10px' } },
     h('span', { class: 'badge badge--violet', text: labels.admin }),
     h('span', { class: 'faint', style: { fontSize: '11px' }, text: '管理 · 复核 · 设置' }),
@@ -478,6 +483,7 @@ export async function renderSettings(roomId) {
               name: nameInput.value.trim(),
               roomNo: noInput.value.trim(),
               college: collegeInput.value.trim(),
+              spaceType,
               roleLabels: {
                 admin: adminLabel.value.trim() || '主理人',
                 member: memberLabel.value.trim() || '值日官',
@@ -497,9 +503,13 @@ export async function renderSettings(roomId) {
   },
     h('div', { class: 'grid-2' },
       h('div', { class: 'field' }, h('label', { class: 'label' }, '房间名称'), h('div', { class: 'input-wrap' }, h('span', { class: 'input-wrap__icon' }, icon('home', 'icon icon--sm')), nameInput)),
-      h('div', { class: 'field' }, h('label', { class: 'label' }, '寝室号'), h('div', { class: 'input-wrap' }, h('span', { class: 'input-wrap__icon' }, icon('grid', 'icon icon--sm')), noInput)),
+      h('div', { class: 'field' }, h('label', { class: 'label' }, '房间号 / 场所编号'), h('div', { class: 'input-wrap' }, h('span', { class: 'input-wrap__icon' }, icon('grid', 'icon icon--sm')), noInput)),
     ),
     h('div', { class: 'field' }, h('label', { class: 'label' }, '学院名称'), h('div', { class: 'input-wrap' }, h('span', { class: 'input-wrap__icon' }, icon('grid', 'icon icon--sm')), collegeInput)),
+    h('div', { class: 'field' },
+      h('label', { class: 'label' }, '场所类型', h('span', { class: 'label__tip', text: '影响表单字段称谓' })),
+      spaceRow,
+    ),
     h('div', { class: 'field' },
       h('label', { class: 'label' }, '角色称谓', h('span', { class: 'label__tip', text: '可以把「管理者 / 被管理者」改成任意称呼' })),
       h('div', { class: 'grid-2' },

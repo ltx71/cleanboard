@@ -7,6 +7,7 @@ import {
 } from '../core.js';
 import { openSignaturePad } from '../signature.js';
 import { pickImages, preparePhotos, dataUrlKB } from '../photo.js';
+import { spaceOf } from '../space.js';
 
 const PHONE_RE = /^1[3-9]\d{9}$/;
 
@@ -62,6 +63,7 @@ export async function renderRecordForm(roomId) {
     return data;
   });
   state.currentRoom = room;
+  const space = spaceOf(room);
 
   const formState = {
     dutyDate: todayKey(),
@@ -85,17 +87,17 @@ export async function renderRecordForm(roomId) {
   timeInput.addEventListener('change', () => { formState.dutyTime = timeInput.value; });
 
   const roomTile = h('div', { class: 'info-tile', style: { gridColumn: 'span 1' } },
-    h('div', { class: 'info-tile__k', text: '寝室号 · 自动带入' }),
+    h('div', { class: 'info-tile__k', text: `${space.unit} · 自动带入` }),
     h('div', { class: 'info-tile__v num', style: { fontSize: '18px' }, text: room.roomNo }),
     h('div', { class: 'faint', style: { fontSize: '11px', marginTop: '4px' }, text: room.name }),
   );
 
   /* ------------------------------ 寝室长 ------------------------------ */
 
-  const leaderInput = h('input', { class: 'input', value: formState.leaderName, placeholder: '请输入寝室长姓名', maxlength: 20 });
+  const leaderInput = h('input', { class: 'input', value: formState.leaderName, placeholder: `请输入${space.leader}姓名`, maxlength: 20 });
   leaderInput.addEventListener('input', () => { formState.leaderName = leaderInput.value; });
   const leaderSign = signSlot({
-    label: '寝室长',
+    label: space.leader,
     getSigner: () => formState.leaderName,
     getValue: () => formState.leaderSignature,
     setValue: (v) => { formState.leaderSignature = v; updateSummary(); },
@@ -267,8 +269,8 @@ export async function renderRecordForm(roomId) {
     event.preventDefault();
     if (!formState.dutyDate) { toast('请选择值日日期', 'warn'); dateInput.focus(); return; }
     if (!formState.dutyTime) { toast('请选择值日时间', 'warn'); timeInput.focus(); return; }
-    if (!formState.leaderName.trim()) { toast('请填写寝室长姓名', 'warn'); leaderInput.focus(); return; }
-    if (!formState.leaderSignature) { toast('请让寝室长手写签名', 'warn'); return; }
+    if (!formState.leaderName.trim()) { toast(`请填写${space.leader}姓名`, 'warn'); leaderInput.focus(); return; }
+    if (!formState.leaderSignature) { toast(`请让${space.leader}手写签名`, 'warn'); return; }
     if (!formState.keeperRows.length) { toast('请至少添加一位值日人员', 'warn'); return; }
     for (let i = 0; i < formState.keeperRows.length; i += 1) {
       const k = formState.keeperRows[i];
@@ -326,7 +328,7 @@ export async function renderRecordForm(roomId) {
       h('div', { class: 'grid-2' },
         roomTile,
         h('div', { class: 'info-tile' },
-          h('div', { class: 'info-tile__k', text: '房间 / 学院' }),
+          h('div', { class: 'info-tile__k', text: `${space.label} / 学院` }),
           h('div', { class: 'info-tile__v truncate', style: { fontSize: '13px' }, text: room.name }),
           h('div', { class: 'faint', style: { fontSize: '11px', marginTop: '4px' }, text: room.college }),
         ),
@@ -337,7 +339,7 @@ export async function renderRecordForm(roomId) {
     h('section', { class: 'glass form-card' },
       h('div', { class: 'form-section__head' },
         h('span', { class: 'form-section__index', text: '2' }),
-        h('span', { class: 'form-section__title', text: '寝室长' }),
+        h('span', { class: 'form-section__title', text: space.leader }),
         h('span', { class: 'form-section__desc', text: '姓名 + 手写签名' }),
       ),
       h('div', { class: 'grid-2' },

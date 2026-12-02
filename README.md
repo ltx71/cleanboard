@@ -23,7 +23,7 @@
 | 模块 | 能力 |
 | --- | --- |
 | 身份 | 手机号 + 图形验证码 + 短信验证码登录；学号 / 姓名 / 学院资料；微信、QQ 绑定（OAuth 可插拔） |
-| 房间 | 创建学院房间、6 位邀请码、邀请码有效期（1 / 7 / 30 天 / 永久）、成员管理、角色称谓自定义（主理人 / 值日官…） |
+| 房间 | 创建学院房间、场所类型（寝室 / 教室 / 实验室 / 办公室 / 公共区域）、6 位邀请码、有效期（1 / 7 / 30 天 / 永久）、成员管理、角色称谓自定义（主理人 / 值日官…） |
 | 值日存证 | 值日日期时间、自动带入房间号、寝室长 / 值日人员 / 检查人员三类签名、每人手写签名、联系电话、最多 9 张现场照片、备注 |
 | 复核闭环 | 主理人「通过 / 要求整改 + 整改意见」，记录状态可视化；整改后可重新提交 |
 | 名单核对 | 导入 WPS / Excel 导出的 `.xlsx` 或 `.csv`，按学号比对姓名，标出「姓名不符 / 学号不在名单 / 未填学号」，并提示名单外签名 |
@@ -107,7 +107,7 @@ node server/seed.mjs --reset
 node tests/smoke.mjs
 ```
 
-覆盖登录、图形验证码、建房间、邀请码、名单核对、签名提交、照片上限、越权访问、复核闭环等 **37 项断言**。
+覆盖登录、图形验证码、建房间、邀请码、名单核对、签名提交、照片上限、越权访问、复核闭环等 **40 项断言**。
 
 ## 目录结构
 
@@ -167,6 +167,19 @@ CleanBoard/
 
 详见 [`docs/设计文档.md`](docs/设计文档.md) 与 [`docs/答辩脚本.md`](docs/答辩脚本.md)。
 
+## 参赛与软著材料
+
+| 材料 | 文件 |
+| --- | --- |
+| 参赛 PPT（10 页，16:9） | [`docs/净界CleanBoard-参赛PPT.pptx`](docs/净界CleanBoard-参赛PPT.pptx) |
+| 设计与开发文档 | [`docs/设计文档.md`](docs/设计文档.md) |
+| 5 分钟答辩脚本 | [`docs/答辩脚本.md`](docs/答辩脚本.md) |
+| 3 分钟演示视频脚本 | [`docs/演示视频脚本.md`](docs/演示视频脚本.md) |
+| 软著申请信息 | [`docs/软著/申请信息.md`](docs/软著/申请信息.md) |
+| 软著材料清单 | [`docs/软著/材料清单.md`](docs/软著/材料清单.md) |
+| 用户操作手册（11 页） | [`docs/软著/用户操作手册.docx`](docs/软著/用户操作手册.docx) |
+| 源程序文档（60 页） | [`docs/软著/源程序.docx`](docs/软著/源程序.docx) |
+
 ## 路线图
 
 - [ ] SQLite / PostgreSQL 存储适配器与迁移脚本
@@ -185,7 +198,7 @@ Built with **zero third-party dependencies**: a Node.js standard-library backend
 ```bash
 node server/index.js     # http://localhost:8787
 node server/seed.mjs --reset
-node tests/smoke.mjs     # 37 assertions
+node tests/smoke.mjs     # 40 assertions
 ```
 
 ## 素材与许可

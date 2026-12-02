@@ -2,6 +2,7 @@
  * 净界 CleanBoard · 布局
  */
 import { h, icon, state, navigate, initials, avatarStyle, copyText, toast, toggleTheme } from './core.js';
+import { spaceOf } from './space.js';
 
 export function brand({ large = false } = {}) {
   return h('a', {
@@ -112,7 +113,7 @@ export function roomAside(room, active) {
         h('span', { class: 'badge badge--violet', text: room.roleLabel || (isAdmin ? '主理人' : '值日官') }),
       ),
       h('div', { style: { fontSize: '17px', fontWeight: '650', marginTop: '12px', letterSpacing: '-0.01em' }, text: room.name }),
-      h('div', { class: 'faint', style: { fontSize: '11.5px', marginTop: '5px' }, text: `${room.college} · ${room.roomNo}` }),
+      h('div', { class: 'faint', style: { fontSize: '11.5px', marginTop: '5px' }, text: `${room.college} · ${spaceOf(room).unit} ${room.roomNo}` }),
       h('div', { class: 'divider', style: { margin: '14px 0' } }),
       h('div', { class: 'row', style: { justifyContent: 'space-between' } },
         h('div', {},

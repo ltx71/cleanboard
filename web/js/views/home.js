@@ -6,15 +6,27 @@ import {
   openModal, copyText, initials, avatarStyle, greeting,
 } from '../core.js';
 import { pageHead } from '../layout.js';
+import { spaceOf, spaceChips, SPACE } from '../space.js';
 
 /* ------------------------------ 创建房间 ------------------------------ */
 
 export function openCreateRoom() {
+  let spaceType = 'dorm';
   const collegeInput = h('input', { class: 'input', value: state.user?.college || '', placeholder: '如 数学与人工智能学院', maxlength: 40 });
-  const roomNoInput = h('input', { class: 'input', placeholder: '如 301', maxlength: 20 });
-  const nameInput = h('input', { class: 'input', placeholder: '如 301 寝室值日组', maxlength: 40 });
+  const roomNoInput = h('input', { class: 'input', placeholder: SPACE.dorm.placeholder, maxlength: 20 });
+  const nameInput = h('input', { class: 'input', placeholder: SPACE.dorm.namePlaceholder, maxlength: 40 });
   const adminLabel = h('input', { class: 'input', value: '主理人', maxlength: 8 });
   const memberLabel = h('input', { class: 'input', value: '值日官', maxlength: 8 });
+
+  const roomNoText = h('span', { text: SPACE.dorm.unit });
+  const roomNoLabel = h('label', { class: 'label' }, roomNoText, h('span', { class: 'label__req', text: '*' }));
+  const spaceRow = spaceChips(spaceType, (key) => {
+    spaceType = key;
+    const meta = SPACE[key];
+    roomNoText.textContent = meta.unit;
+    roomNoInput.placeholder = meta.placeholder;
+    nameInput.placeholder = meta.namePlaceholder;
+  });
 
   const submit = h('button', { class: 'btn btn--primary', type: 'submit' }, icon('check', 'icon icon--sm'), '创建房间');
 
@@ -40,6 +52,7 @@ export function openCreateRoom() {
               name,
               roomNo,
               college,
+              spaceType,
               roleLabels: { admin: adminLabel.value.trim() || '主理人', member: memberLabel.value.trim() || '值日官' },
             },
           });
@@ -57,10 +70,14 @@ export function openCreateRoom() {
   },
     h('div', { class: 'form-tip' }, icon('sparkle', 'icon icon--sm'),
       h('span', { text: '创建后你将自动成为房间主理人，并获得一枚 6 位邀请码，发给室友即可加入。' })),
+    h('div', { class: 'field' },
+      h('label', { class: 'label' }, '场所类型', h('span', { class: 'label__tip', text: '决定字段称谓' })),
+      spaceRow,
+    ),
     h('div', { class: 'field' }, h('label', { class: 'label' }, '学院名称', h('span', { class: 'label__req', text: '*' })),
       h('div', { class: 'input-wrap' }, h('span', { class: 'input-wrap__icon' }, icon('grid', 'icon icon--sm')), collegeInput)),
     h('div', { class: 'grid-2' },
-      h('div', { class: 'field' }, h('label', { class: 'label' }, '寝室号', h('span', { class: 'label__req', text: '*' })),
+      h('div', { class: 'field' }, roomNoLabel,
         h('div', { class: 'input-wrap' }, h('span', { class: 'input-wrap__icon' }, icon('home', 'icon icon--sm')), roomNoInput)),
       h('div', { class: 'field' }, h('label', { class: 'label' }, '房间名称', h('span', { class: 'label__req', text: '*' })),
         h('div', { class: 'input-wrap' }, h('span', { class: 'input-wrap__icon' }, icon('pen', 'icon icon--sm')), nameInput)),
@@ -172,6 +189,7 @@ export function openJoinRoom() {
 
 function roomCard(room, index = 0) {
   const latest = room.lastRecordAt ? relativeTime(room.lastRecordAt) : '还没有记录';
+  const space = spaceOf(room);
   return h('a', {
     class: 'glass room-card glass--spot rise',
     href: `#/r/${room.id}`,
@@ -184,7 +202,7 @@ function roomCard(room, index = 0) {
           room.myRole === 'admin' ? h('span', { class: 'badge badge--dot', style: { color: 'var(--accent)' }, text: '可复核' }) : null,
         ),
         h('div', { class: 'room-card__name truncate', text: room.name }),
-        h('div', { class: 'room-card__meta truncate', text: `${room.college} · ${room.roomNo}` }),
+        h('div', { class: 'room-card__meta truncate', text: `${room.college} · ${space.label} ${room.roomNo}` }),
       ),
       h('span', { class: 'room-card__arrow' }, icon('chevron-right')),
     ),
@@ -201,7 +219,7 @@ function roomCard(room, index = 0) {
     h('div', { class: 'room-card__stats' },
       h('div', { class: 'room-card__stat' }, h('b', { text: String(room.memberCount) }), h('span', { text: '成员' })),
       h('div', { class: 'room-card__stat' }, h('b', { text: String(room.recordCount) }), h('span', { text: '存证记录' })),
-      h('div', { class: 'room-card__stat' }, h('b', { text: room.roomNo }), h('span', { text: '寝室号' })),
+      h('div', { class: 'room-card__stat' }, h('b', { text: room.roomNo }), h('span', { text: space.unit })),
     ),
   );
 }

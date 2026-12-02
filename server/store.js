@@ -182,13 +182,14 @@ export function createUser({ phone, name, studentNo, college }) {
   return user;
 }
 
-export function createRoom({ name, roomNo, college, ownerId, roleLabels, inviteDays = 7 }) {
+export function createRoom({ name, roomNo, college, ownerId, roleLabels, inviteDays = 7, spaceType = 'dorm' }) {
   const room = {
     id: newId('r'),
     name,
     roomNo,
     college,
     ownerId,
+    spaceType,
     inviteCode: uniqueInviteCode(),
     inviteExpiresAt: inviteDays > 0 ? new Date(Date.now() + inviteDays * 86400000).toISOString() : null,
     roleLabels: roleLabels || { admin: '主理人', member: '值日官' },

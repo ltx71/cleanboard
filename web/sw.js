@@ -14,6 +14,7 @@ const SHELL = [
   '/js/layout.js',
   '/js/photo.js',
   '/js/signature.js',
+  '/js/space.js',
   '/js/views/auth.js',
   '/js/views/home.js',
   '/js/views/room.js',

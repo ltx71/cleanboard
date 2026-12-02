@@ -86,6 +86,7 @@ async function main() {
     roomNo: '301',
     college: '数学与人工智能学院',
     ownerId: owner.id,
+    spaceType: 'dorm',
     inviteCode: 'K7M2QX',
     inviteExpiresAt: new Date(Date.now() + 7 * 86400000).toISOString(),
     roleLabels: { admin: '主理人', member: '值日官' },

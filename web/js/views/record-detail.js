@@ -7,6 +7,7 @@ import {
 } from '../core.js';
 import { roomLayout } from '../layout.js';
 import { openLightbox } from '../photo.js';
+import { spaceOf } from '../space.js';
 
 function signatureCard({ role, name, phone, signature, signatureUrl }) {
   return h('div', { class: 'signature-card' },
@@ -128,6 +129,7 @@ export async function renderRecordDetail(recordId) {
   const labels = room.roleLabels || { admin: '主理人', member: '值日官' };
   room.roleLabel = isAdmin ? labels.admin : labels.member;
   state.currentRoom = room;
+  const space = spaceOf(room);
 
   const reload = () => navigate(`/records/${recordId}`, { replace: true });
 
@@ -143,7 +145,7 @@ export async function renderRecordDetail(recordId) {
   );
 
   const signatures = h('div', { class: 'grid-3' },
-    signatureCard({ role: '寝室长', name: record.leader.name, signatureUrl: record.leader.signature }),
+    signatureCard({ role: space.leader, name: record.leader.name, signatureUrl: record.leader.signature }),
     ...record.keepers.map((k, i) => {
       const card = signatureCard({
         role: `值日人员 ${String(i + 1).padStart(2, '0')}`,
@@ -162,7 +164,7 @@ export async function renderRecordDetail(recordId) {
       h('div', { class: 'detail-hero__date', style: { marginTop: '12px' }, text: dutyDateLabel(record.dutyDate) }),
       h('div', { class: 'detail-hero__meta' },
         h('span', {}, icon('clock', 'icon icon--sm'), ' ', record.dutyTime, ' 值日'),
-        h('span', {}, icon('home', 'icon icon--sm'), ' ', `${room.roomNo} 寝室`),
+        h('span', {}, icon('home', 'icon icon--sm'), ' ', `${space.unit} ${room.roomNo}`),
         h('span', { class: 'badge badge--violet', text: room.roleLabel }),
       ),
       h('div', { class: 'stamp', style: { marginTop: '14px' } },

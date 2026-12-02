@@ -76,12 +76,19 @@ async function main() {
       name: '301 寝室值日组',
       roomNo: '301',
       college: '数学与人工智能学院',
+      spaceType: 'classroom',
       roleLabels: { admin: '主理人', member: '值日官' },
     },
   });
   assert(room.status === 200 && /^[A-Z2-9]{6}$/.test(room.data.room.inviteCode), '创建房间并生成 6 位邀请码');
+  assert(room.data.room.spaceType === 'classroom', '支持教室类型场所');
   const roomId = room.data.room.id;
   const inviteCode = room.data.room.inviteCode;
+
+  const setLab = await call('PATCH', `/api/rooms/${roomId}`, { token: owner.token, body: { spaceType: 'lab' } });
+  assert(setLab.status === 200 && setLab.data.room.spaceType === 'lab', '场所类型可改为实验室');
+  const badSpace = await call('PATCH', `/api/rooms/${roomId}`, { token: owner.token, body: { spaceType: 'moon' } });
+  assert(badSpace.status === 400, '非法场所类型被拒绝');
 
   console.log('【学生乙 · 邀请码加入】');
   const member = await login(`138${rand()}`, {

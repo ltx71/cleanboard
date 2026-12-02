@@ -67,6 +67,8 @@ function defaultLabels() {
   return { admin: '主理人', member: '值日官' };
 }
 
+const SPACE_TYPES = ['dorm', 'classroom', 'lab', 'office', 'public'];
+
 function labelsOf(room) {
   return { ...defaultLabels(), ...(room.roleLabels || {}) };
 }
@@ -110,6 +112,7 @@ function roomView(room, membership) {
     name: room.name,
     roomNo: room.roomNo,
     college: room.college,
+    spaceType: room.spaceType || 'dorm',
     inviteCode: room.inviteCode,
     inviteExpiresAt,
     inviteExpired: !!inviteExpiresAt && new Date(inviteExpiresAt).getTime() < Date.now(),
@@ -259,14 +262,15 @@ on('GET', '/api/rooms', (ctx) => ({
 
 on('POST', '/api/rooms', (ctx) => {
   const name = text(ctx.body.name, '房间名称', { min: 2, max: 40 });
-  const roomNo = text(ctx.body.roomNo, '寝室号', { max: 20 });
+  const roomNo = text(ctx.body.roomNo, '房间号', { max: 20 });
   const college = text(ctx.body.college, '学院名称', { min: 2, max: 40 });
+  const spaceType = oneOf(ctx.body.spaceType || 'dorm', SPACE_TYPES, '场所类型');
   const labelsIn = ctx.body.roleLabels || {};
   const roleLabels = {
     admin: text(labelsIn.admin || '主理人', '管理者称谓', { max: 8 }),
     member: text(labelsIn.member || '值日官', '成员称谓', { max: 8 }),
   };
-  const room = createRoom({ name, roomNo, college, ownerId: ctx.user.id, roleLabels });
+  const room = createRoom({ name, roomNo, college, ownerId: ctx.user.id, roleLabels, spaceType });
   const membership = addMembership({ roomId: room.id, userId: ctx.user.id, role: 'admin' });
   save();
   return { room: { ...roomView(room, membership), role: 'admin' } };
@@ -305,8 +309,9 @@ on('GET', '/api/rooms/:id', (ctx) => {
 on('PATCH', '/api/rooms/:id', (ctx) => {
   const room = roomContext(ctx, { admin: true });
   if (ctx.body.name !== undefined) room.name = text(ctx.body.name, '房间名称', { min: 2, max: 40 });
-  if (ctx.body.roomNo !== undefined) room.roomNo = text(ctx.body.roomNo, '寝室号', { max: 20 });
+  if (ctx.body.roomNo !== undefined) room.roomNo = text(ctx.body.roomNo, '房间号', { max: 20 });
   if (ctx.body.college !== undefined) room.college = text(ctx.body.college, '学院名称', { min: 2, max: 40 });
+  if (ctx.body.spaceType !== undefined) room.spaceType = oneOf(ctx.body.spaceType, SPACE_TYPES, '场所类型');
   if (ctx.body.roleLabels) {
     const l = ctx.body.roleLabels;
     room.roleLabels = {
