@@ -1,0 +1,47 @@
+净界 CleanBoard · 版权与使用声明
+Copyright © 2026 罗天祥 (Luo Tianxiang, GitHub: ltx71). All Rights Reserved.
+
+一、权利归属
+
+本项目「净界 CleanBoard」（以下简称“本项目”）包括但不限于：
+
+1. 全部源代码（server/、web/、tests/、tools/ 等目录）；
+2. 界面设计、视觉规范、液态玻璃主题、图标与插画；
+3. 产品文档、设计文档、答辩脚本、演示数据与截图；
+4. 项目名称、Logo 及相关标识。
+
+上述内容的著作权及相关权利，均归 **罗天祥** 所有，并受《中华人民共和国著作权法》及相关国际公约保护。
+
+二、使用限制
+
+未经著作权人书面许可，任何单位或个人不得：
+
+1. 复制、修改、改编、翻译、汇编本项目全部或部分内容；
+2. 将本项目用于商业用途、对外提供服务或产品化分发；
+3. 删除、隐藏或篡改本声明及任何权利标识；
+4. 以本项目名义申请软件著作权、专利、奖项或进行其他权利登记；
+5. 将本项目源代码、设计或文档整体或实质性部分，提交至其他竞赛、课程作业或论文并署名他人。
+
+允许的行为：
+
+1. 通过 GitHub 等平台浏览、克隆本项目用于学习与技术研究；
+2. 在注明出处且不改变权利归属的前提下，进行非商业性的技术交流与引用；
+3. 竞赛、答辩、课程评审场景下，由著作权人本人或经其书面授权的演示。
+
+三、第三方素材
+
+项目中 `demo/` 目录下的演示照片来自 Unsplash（Unsplash License），仅用于界面演示，其权利归原作者所有，不受本声明约束。真实使用场景中的照片由用户自行上传，权利归上传者所有。
+
+四、免责声明
+
+本项目按“现状”提供，不附带任何明示或默示的保证。因使用本项目产生的任何直接或间接损失，著作权人不承担责任。
+
+五、授权联系
+
+如需商业授权、合作或二次开发许可，请通过 GitHub（@ltx71）联系著作权人。
+
+---
+
+Copyright © 2026 Luo Tianxiang (ltx71). All rights reserved.
+
+No part of this project, including source code, UI design, documentation, icons and demo assets, may be reproduced, distributed, modified, or used commercially without the prior written permission of the copyright holder. Viewing and cloning for non-commercial study is permitted with attribution. Third-party demo photos are licensed under the Unsplash License and remain the property of their respective authors.

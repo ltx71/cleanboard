@@ -1,0 +1,18 @@
+{
+  "name": "cleanboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "净界 CleanBoard —— 面向高校宿舍的液态玻璃值日签到与存证平台",
+  "author": "罗天祥 (ltx71)",
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "seed": "node server/seed.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}
